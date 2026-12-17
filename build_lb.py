@@ -15,9 +15,12 @@ import argparse, collections, csv, datetime, gzip, json, pathlib, sys
 
 YEAR = 2025
 REQUIRED = ['PARCEL_ID', 'JV', 'LND_VAL', 'AV_NSD', 'TV_NSD', 'DOR_UC']
-# Existing homestead exemptions that reduce non-school taxable value.
-# VERIFY against the NAL user guide: EXMPT_01 is the first $25,000 and
-# EXMPT_02 the additional exemption ($25,722 on the 2025 roll).
+# Existing homestead exemptions that reduce non-school taxable value: code 01
+# is the first $25,000 and code 02 the additional exemption ($25,722 on the
+# 2025 roll). Checked against the 2025 Duval file, where the EXEMPTIONS column
+# holds 'code;amount' pairs such as '01;25000;02;25722;34;5000'. Older layouts
+# carry one column per code (EXMPT_01, EXMPT_02); both are supported.
+HOMESTEAD_CODES = ('01', '02')
 HOMESTEAD_FIELDS = ['EXMPT_01', 'EXMPT_02']
 OLD_HOMESTEAD_MAX = 25000 + 25722
 
@@ -27,12 +30,23 @@ def num(row, key):
     return int(float(text)) if text else 0
 
 
+def homestead_from_pairs(text):
+    parts = [p.strip() for p in (text or '').split(';')]
+    total = 0
+    for code, amount in zip(parts[0::2], parts[1::2]):
+        if code in HOMESTEAD_CODES and amount:
+            total += int(float(amount))
+    return total
+
+
 def read_nal(path):
     cols = collections.OrderedDict((k, []) for k in ['ids', 'L', 'av', 'tv', 'hx', 'u'])
     checks = collections.Counter()
     with path.open(encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
-        missing = [k for k in REQUIRED + HOMESTEAD_FIELDS if k not in (reader.fieldnames or [])]
+        names = reader.fieldnames or []
+        paired = 'EXEMPTIONS' in names
+        missing = [k for k in REQUIRED + ([] if paired else HOMESTEAD_FIELDS) if k not in names]
         if missing:
             sys.exit(f'{path.name} is missing expected columns: {missing}\n'
                      f'Columns found: {reader.fieldnames}')
@@ -43,7 +57,8 @@ def read_nal(path):
                 pid = row['PARCEL_ID'].strip()
                 jv, land = num(row, 'JV'), num(row, 'LND_VAL')
                 av, tv = num(row, 'AV_NSD'), num(row, 'TV_NSD')
-                hx = sum(num(row, k) for k in HOMESTEAD_FIELDS)
+                hx = (homestead_from_pairs(row['EXEMPTIONS']) if paired
+                      else sum(num(row, k) for k in HOMESTEAD_FIELDS))
                 uc = int(row['DOR_UC'])
             except (ValueError, KeyError):
                 checks['invalid_value'] += 1

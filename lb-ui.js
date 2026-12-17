@@ -227,10 +227,17 @@ const LB = (() => {
     $('lbZoom').addEventListener('click', () => map.flyTo(DOWNTOWN));
     $('lbCsvParcels').addEventListener('click', () => state.data && parcelCsv());
     $('lbCsvSummary').addEventListener('click', () => state.data && summaryCsv());
-    if (new URLSearchParams(location.search).get('view') === 'lb') {
-      $('viewSelect').value = 'lb';
-      $('viewSelect').dispatchEvent(new Event('change'));
-    }
+    // Offer this view only when its data file has been published.
+    const option = document.querySelector('#viewSelect option[value=lb]');
+    option.hidden = option.disabled = true;
+    fetch('data/landbldg-2025.json.gz', { method: 'HEAD' }).then(res => {
+      if (!res.ok) return;
+      option.hidden = option.disabled = false;
+      if (new URLSearchParams(location.search).get('view') === 'lb') {
+        $('viewSelect').value = 'lb';
+        $('viewSelect').dispatchEvent(new Event('change'));
+      }
+    }).catch(() => {});
   }
   wire();
 

@@ -56,9 +56,9 @@ python build_lb.py --source '/path/to/2025-09'
 Add `--cra CRA.shp --cra-name-field NAME` to tag parcels inside CRA boundaries
 (needs `pyshp`, `shapely`, `pyproj`). The script prints join and exemption
 checks; review them before publishing. `node test_lb_model.js` runs the model
-tests. Four settings are still marked VERIFY in `lb-model.js` and `build_lb.py`:
-the city millage, the millage cap, how the Amendment 3 exemption stacks with the
-older homestead exemptions, and which NAL columns hold those older exemptions.
+tests. Three settings are still marked VERIFY in `lb-model.js`: the city millage,
+the millage cap, and how the Amendment 3 exemption stacks with the older
+homestead exemptions.
 `data/landbldg-2025.json.gz` is not in the repo until the build has run on the
 real file.
 
