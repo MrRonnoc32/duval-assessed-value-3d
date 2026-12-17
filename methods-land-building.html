@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How the land and building view works</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #ffffff; color: #1a1a1a; font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; margin: 2.25rem 0 0.5rem; }
+  p, li { max-width: 68ch; }
+  a { color: #174a7c; }
+  a:focus-visible { outline: 3px solid #174a7c; outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #ffffff; padding: 0.5rem; }
+  code { font-size: 0.92em; background: #f1f1f1; color: #1a1a1a; padding: 0.1em 0.3em; border-radius: 3px; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 0.4rem; }
+  th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid #767676; vertical-align: top; }
+  .note { border-left: 4px solid #174a7c; background: #eef4fa; padding: 0.75rem 1rem; margin: 1.25rem 0; }
+  .formula { background: #f1f1f1; padding: 0.75rem 1rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <p><a href="index.html?view=lb">Back to the map</a></p>
+  <h1>How the land and building view works</h1>
+  <p>Every property tax bill in Duval County rests on one number, the parcel's taxable value. This view asks two questions about it. How much of that value sits in the land, and how much in what's built on it? What would happen to bills if the city taxed the two at different rates?</p>
+  <p>The view is a model. It is a way to compare options, and it does not predict what any owner would pay.</p>
+
+  <h2>Where the numbers come from</h2>
+  <p>The source is the 2025 tax roll file (called the NAL file) that the Duval County Property Appraiser sends to the Florida Department of Revenue. It lists each parcel's market value (the roll calls this "just value"), the part of that value in land, and its taxable value for city and county levies.</p>
+  <p>Building value is just value minus land value. That lumps in extras such as pools, docks, and fences.</p>
+
+  <h2>Splitting taxable value</h2>
+  <p>The roll doesn't say how much of a parcel's taxable value is land. Exemptions and assessment caps apply to the whole parcel. So the model splits taxable value the same way just value splits.</p>
+  <p class="formula">taxable land = taxable value × (land value ÷ just value)<br>taxable building = taxable value − taxable land</p>
+  <p>Take a home with a just value of $400,000, of which $100,000 is land. Its land share is 25%. If its taxable value is $200,000, the model counts $50,000 as land and $150,000 as building.</p>
+  <p>This is a choice, and other choices are fair. Counting exemptions against buildings first would put more taxable value in land. A few parcels show land value above just value, or no just value at all. The model treats those as all land.</p>
+
+  <h2>The two sliders</h2>
+  <p><strong>Show taxable value from.</strong> This slider changes what the map draws. It changes no one's bill. On the left, heights show taxable land only. In the middle, they show both. On the right, buildings only.</p>
+  <p><strong>Building rate as a share of land rate.</strong> This one sets the tax. At 100%, land and buildings pay the same rate, as they do today. At 50%, buildings pay half the rate land pays. At 0%, only land is taxed.</p>
+
+  <h2>How the rates are set</h2>
+  <p>The model holds the city's total levy fixed. When buildings pay a lower rate, the land rate has to rise to make up the gap.</p>
+  <p class="formula">land rate = current rate × total taxable value ÷ (total taxable land + share × total taxable building)<br>building rate = share × land rate</p>
+  <p>A parcel whose land share matches the countywide land share sees no change. Parcels with more of their value in land (vacant lots, surface parking) pay more. Parcels with more in buildings pay less.</p>
+  <p>Rates are in mills. One mill is $1 of tax for each $1,000 of taxable value.</p>
+
+  <h2>The baseline</h2>
+  <p>Voters passed Amendment 3 in November 2026. It raises the homestead exemption from city and county taxes to as much as $250,000 of assessed value by 2028. The default baseline applies that full exemption to every 2025 homestead, then keeps the current city rate. You can switch to "2025 roll as certified" to see the roll as it stood.</p>
+  <div class="note">
+    <p>Two things to know. People who become Florida residents in 2027 or later start with a smaller exemption and reach the full amount in their fifth year. The model skips that step. Also, because the larger exemption shrinks the tax base, the baseline levy is smaller than the 2025 levy.</p>
+  </div>
+
+  <h2>What the model leaves out</h2>
+  <ul>
+    <li>It covers the city's general levy only. School taxes and other districts are outside it.</li>
+    <li>It uses one rate for the whole county. The beach cities and Baldwin pay a different city rate in real life.</li>
+    <li>It covers real estate. Business equipment (tangible personal property) is not included.</li>
+    <li>It holds behavior still. Owners don't build, sell, or appeal in response to the new rates.</li>
+    <li>Florida's constitution requires one rate for all property within a taxing unit. Different rates for land and buildings would need a change in state law first.</li>
+  </ul>
+
+  <h2>Settings still to be confirmed</h2>
+  <table>
+    <caption>Working assumptions in <code>lb-model.js</code> and <code>build_lb.py</code></caption>
+    <thead><tr><th scope="col">Setting</th><th scope="col">Value used</th><th scope="col">Why it matters</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Current city rate</th><td>11.3169 mills</td><td>Sets dollar amounts. Percent changes don't depend on it.</td></tr>
+      <tr><th scope="row">Rate cap</th><td>20 mills</td><td>Triggers a warning only. It doesn't limit the rates.</td></tr>
+      <tr><th scope="row">Amendment 3 exemption</th><td>$250,000, replacing the two older homestead exemptions</td><td>Sets the baseline taxable value of homesteads.</td></tr>
+      <tr><th scope="row">Older homestead exemption columns</th><td><code>EXMPT_01</code> and <code>EXMPT_02</code></td><td>Tells the model which parcels are homesteads.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Downloads</h2>
+  <p>The parcel file has one row per parcel with its land share, taxable land, taxable building, and tax under the current and chosen rates. The summary file has the same totals by land use, plus the settings in effect when you downloaded it.</p>
+</main>
+</body>
+</html>

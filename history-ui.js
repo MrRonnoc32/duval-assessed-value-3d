@@ -43,6 +43,7 @@ document.getElementById('fieldSelect').addEventListener('change',e=>{
 document.getElementById('viewSelect').addEventListener('change',e=>{
   stopPlayback();viewMode=e.target.value;
   document.getElementById('baselineControl').hidden=viewMode!=='change';
+  LB.chrome();
   load();
 });
 baselineSelect.addEventListener('change',()=>{baselineYear=Number(baselineSelect.value);load();});

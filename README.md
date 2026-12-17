@@ -39,6 +39,29 @@ counts and omissions. Annual compressed JSON and 128 compressed parcel-history
 shards let the browser load only the selected years and clicked parcel histories.
 Requires a browser supporting `DecompressionStream` and WebGL.
 
+## Land and building view
+
+Choose "View: Land and building (2025)", or open `index.html?view=lb`. The view
+splits each parcel's 2025 non-school taxable value into land and buildings in
+proportion to just value, then lets you set the building rate as a share of the
+land rate. Rates are solved so the city levy stays the same. See
+`methods-land-building.html` for the method and its limits.
+
+Build the data file from the 2025 NAL file (standard library only):
+
+```sh
+python build_lb.py --source '/path/to/2025-09'
+```
+
+Add `--cra CRA.shp --cra-name-field NAME` to tag parcels inside CRA boundaries
+(needs `pyshp`, `shapely`, `pyproj`). The script prints join and exemption
+checks; review them before publishing. `node test_lb_model.js` runs the model
+tests. Four settings are still marked VERIFY in `lb-model.js` and `build_lb.py`:
+the city millage, the millage cap, how the Amendment 3 exemption stacks with the
+older homestead exemptions, and which NAL columns hold those older exemptions.
+`data/landbldg-2025.json.gz` is not in the repo until the build has run on the
+real file.
+
 ## Mapping rules
 
 - Join CSV `PARCEL_ID` to shapefile `PARCELNO` as strings, preserving leading zeros.

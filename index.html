@@ -30,18 +30,18 @@
       background: linear-gradient(to right,
         #2b0a3d, #4b186d, #7a2f8f, #b0479d, #d96791, #f08c7c, #f7b16a, #f5d365, #efee75);
     }
-    #legend .ticks { display: flex; justify-content: space-between; font-size: 11px; color: #555; }
+    #legend .ticks { display: flex; justify-content: space-between; font-size: 11px; color: #3d3d3d; }
     #legend .swatches { display: grid; grid-template-columns: 16px 14px 1fr auto; gap: 3px 6px; margin-top: 4px; font-size: 11px; align-items: center; }
     #legend .sw { width: 14px; height: 10px; border-radius: 2px; }
     #legend input[type=checkbox] { margin: 0; }
     #legend .catRow { display: contents; cursor: pointer; }
     #legend .catRow:hover .catLabel { color: #000; text-decoration: underline; }
     #legend .catLabel { color: #222; }
-    #legend .catCount { color: #666; font-variant-numeric: tabular-nums; }
+    #legend .catCount { color: #3d3d3d; font-variant-numeric: tabular-nums; }
     #legend .quickToggles { margin: 6px 0 2px; font-size: 11px; }
-    #legend .quickToggles a { color: #2160a0; cursor: pointer; text-decoration: none; }
+    #legend .quickToggles a { color: #174a7c; cursor: pointer; text-decoration: none; }
     #legend .quickToggles a:hover { text-decoration: underline; }
-    #legend .quickToggles span { color: #888; padding: 0 4px; }
+    #legend .quickToggles span { color: #3d3d3d; padding: 0 4px; }
     #controls { top: 12px; right: 12px; }
     #controls label { display: block; margin-bottom: 6px; font-size: 12px; }
     #controls input[type=range] { width: 180px; }
@@ -56,10 +56,26 @@
     #status { position: absolute; bottom: 12px; right: 12px; z-index: 5;
       background: rgba(255,255,255,0.92); padding: 6px 10px; border-radius: 4px;
       font-size: 12px; color: #333; }
-    a { color: #2160a0; }
+    a { color: #174a7c; }
+    #lbControls { margin: 4px 0 8px; padding: 8px 0; border-top: 1px solid #767676; border-bottom: 1px solid #767676; max-width: 250px; }
+    #lbControls input[type=range] { width: 100%; }
+    .lbEnds { display: flex; justify-content: space-between; font-size: 11px; color: #333; margin: -2px 0 8px; }
+    .lbButtons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .lbButtons button { font-size: 12px; padding: 5px 8px; min-height: 28px; }
+    .lbNote { font-size: 12px; color: #222; margin: 8px 0 0; }
+    .lbWarn { margin-top: 6px; padding: 4px 6px; border-left: 3px solid #7a3b00; background: #fff4e0; color: #4a2500; }
+    .lbTable { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .lbTable caption { text-align: left; font-weight: 600; padding-bottom: 2px; }
+    .lbTable th, .lbTable td { padding: 1px 3px; text-align: right; font-weight: normal; border: 0; }
+    .lbTable th:first-child { text-align: left; }
+    .lbTable thead th { font-weight: 600; border-bottom: 1px solid #767676; }
+    body.lb #title { max-width: 340px; max-height: calc(100vh - 330px); overflow: auto; }
+    body.lb #historyPanel { top: 12px; left: 380px; }
+    body.lb #controls { max-height: calc(100vh - 150px); overflow: auto; }
+    :focus-visible { outline: 3px solid #174a7c; outline-offset: 2px; }
   #timeline {bottom:18px;left:calc(50% + 145px);transform:translateX(-50%);width:min(420px,calc(100vw - 350px));}
-    #timeline input {width:100%;accent-color:#2160a0;} #timeline button {float:right;} .yearTicks {display:flex;justify-content:space-between;color:#666;font-size:11px;}
-    #summary {margin-top:8px;padding-top:8px;border-top:1px solid #ddd;font-size:12px;color:#222;font-variant-numeric:tabular-nums;} #summary .row {display:flex;justify-content:space-between;gap:12px;} #summary .muted {color:#666;}
+    #timeline input {width:100%;accent-color:#174a7c;} #timeline button {float:right;} .yearTicks {display:flex;justify-content:space-between;color:#3d3d3d;font-size:11px;}
+    #summary {margin-top:8px;padding-top:8px;border-top:1px solid #ddd;font-size:12px;color:#222;font-variant-numeric:tabular-nums;} #summary .row {display:flex;justify-content:space-between;gap:12px;} #summary .muted {color:#3d3d3d;}
     #status {bottom:110px;max-width:260px;} #historyPanel {top:200px;left:12px;width:380px;max-height:52vh;overflow:auto;} #historyPanel h2 {font-size:14px;margin:0 0 8px;} #closeHistory {float:right;} table {border-collapse:collapse;width:100%;font-size:11px;} th,td {padding:4px 2px;text-align:right;border-bottom:1px solid #ddd;} th:first-child,td:first-child {text-align:left;} [hidden] {display:none!important;} .hist-filter {border:1px solid #767676;border-radius:4px;margin:8px 0 2px;padding:4px 8px;font-size:12px;} .hist-filter legend {padding:0 4px;font-weight:600;} .hist-filter label {margin-right:12px;cursor:pointer;} .hist-filter input {margin:0 4px 0 0;}
     @media(max-width:650px) {#title {max-width:42vw;} #controls {max-width:40vw;padding:8px;} #controls input[type=range] {width:100%;} #legend {bottom:125px;max-width:42vw;min-width:0;padding:8px;} #timeline {left:50%;width:85vw;} #status {bottom:95px;max-width:40vw;} #historyPanel {width:80vw;top:110px;z-index:7;}}
   </style>
@@ -71,7 +87,7 @@
 <div id="title" class="panel">
   <h1>Duval County — Assessed Value</h1>
   <p><span id="yearDescription">2025 assessed value (AV_NSD).</span> Drag to rotate, scroll to zoom. Click a parcel for its history.</p>
-  <div id="summary"></div>
+  <div id="summary" aria-live="polite"></div>
 </div>
 
 <div id="legend" class="panel">
@@ -82,9 +98,9 @@
       <span>$10k</span><span>$100k</span><span>$1M</span><span>$10M</span><span>$100M+</span>
     </div>
   </div>
-  <p id="comparisonNote" hidden style="font-size:11px;color:#666">Gray: no matching baseline parcel. Matching IDs may have changed boundaries.</p>
+  <p id="comparisonNote" hidden style="font-size:11px;color:#3d3d3d">Gray: no matching baseline parcel. Matching IDs may have changed boundaries.</p>
   <div id="legendCategory" style="display:none">
-    <div><b>Land-use category</b> <span style="color:#888">(click to filter)</span></div>
+    <div><b>Land-use category</b> <span style="color:#3d3d3d">(click to filter)</span></div>
     <div class="quickToggles">
       <a id="catAll">show all</a><span>·</span><a id="catNone">hide all</a>
     </div>
@@ -97,8 +113,33 @@
     <select id="fieldSelect" class="metric"><option value="v">Assessed (AV_NSD)</option><option value="j">Just value (JV)</option></select>
   </label>
   <label>View:
-    <select id="viewSelect" class="metric"><option value="year">Explore a year</option><option value="change">Compare years</option></select>
+    <select id="viewSelect" class="metric"><option value="year">Explore a year</option><option value="change">Compare years</option><option value="lb">Land and building (2025)</option></select>
   </label>
+  <div id="lbControls" hidden>
+    <label for="lbBaseline">Baseline:
+      <select id="lbBaseline" class="metric"><option value="a3">With 2028 homestead exemption</option><option value="roll">2025 roll as certified</option></select>
+    </label>
+    <label for="lbBlend">Show taxable value from: <b id="lbBlendVal">land and buildings</b></label>
+    <input id="lbBlend" type="range" min="0" max="100" step="5" value="50" />
+    <div class="lbEnds"><span>Land only</span><span>Both</span><span>Buildings only</span></div>
+    <label for="lbRatio">Building rate as a share of land rate: <b id="lbRatioVal">100%</b></label>
+    <input id="lbRatio" type="range" min="0" max="100" step="5" value="100" />
+    <div class="lbEnds"><span>0% (land only tax)</span><span>100% (today)</span></div>
+    <label for="lbColor">Color by:
+      <select id="lbColor" class="metric">
+        <option value="share" selected>Land share of taxable value</option>
+        <option value="pct">Change in tax bill (percent)</option>
+        <option value="dollars">Change in tax bill (dollars)</option>
+        <option value="category">Land-use category</option>
+      </select>
+    </label>
+    <div class="lbButtons">
+      <button id="lbZoom" type="button">Zoom to downtown</button>
+      <button id="lbCsvParcels" type="button">Download parcel CSV</button>
+      <button id="lbCsvSummary" type="button">Download summary CSV</button>
+    </div>
+    <p class="lbNote">Rates raise the same city levy at every setting. <a href="methods-land-building.html">How this is calculated</a></p>
+  </div>
   <label id="baselineControl" hidden>From year: <select id="baselineSelect" class="metric"></select></label>
   <label id="changeControl" hidden>Change: <select id="changeSelect" class="metric"><option value="percent">Percent</option><option value="dollars">Dollars</option></select></label>
   <label>Metric:
@@ -197,6 +238,7 @@ const yearCache = new Map();
 const historyCache = new Map();
 
 function metricValue(d) {
+  if (viewMode === 'lb') return LB.metric(d);
   if (currentMetric === 'per_acre') {
     return d.a > 0 ? d[currentField] / d.a : 0;
   }
@@ -359,6 +401,7 @@ async function getYear(year) {
 }
 async function load() {
   fitMap();
+  if (viewMode === 'lb') currentYear = 2025;
   document.getElementById('yearSlider').value=String(currentYear);
   document.getElementById('yearLabel').textContent=currentYear;
   const version = ++loadVersion;
@@ -371,10 +414,11 @@ async function load() {
     const data = await getYear(year);
     let base = null;
     if (mode === 'change') base = await getYear(baseline);
+    if (mode === 'lb') await LB.ensure();
     if(version !== loadVersion) return;
     parcelsRaw = data;
     baselineValues = new Map((base || []).map(d => [d.i,d]));
-    document.getElementById('yearDescription').textContent = mode === 'change'
+    document.getElementById('yearDescription').textContent = mode === 'lb' ? LB.description() : mode === 'change'
       ? `${baseline}–${year} change. Height shows ${year} value; color shows change.`
       : `${year} ${currentField === 'v' ? 'assessed value (AV_NSD)' : 'just value (JV)'}.`;
     renderCategoryLegend(); updateLegendVisibility(); rebuildLayer();
@@ -420,6 +464,7 @@ function rebuildLayer() {
       return Math.pow(Math.max(1, m), currentCurve) * k * currentHeightMul;
     },
     getFillColor: d => {
+      if (viewMode === 'lb') return LB.color(d);
       if (viewMode === 'change') return changeColor(d);
       if (currentColorMode === 'category') return categoryColor(d.u);
       if (currentColorMode === 'ratio') return ratioColor(d);
@@ -443,7 +488,7 @@ function rebuildLayer() {
         tooltip.style.display = 'block';
         tooltip.style.left = x + 'px';
         tooltip.style.top = y + 'px';
-        tooltip.innerHTML =
+        tooltip.innerHTML = viewMode === 'lb' ? LB.tooltip(object, cat) :
           `<b>${currentYear} · ${object.i}</b><br><b>${cat}</b> <span style="opacity:.7">(DOR ${object.u || '—'})</span><br>` +
           `<b>Just value (JV):</b> ${fmtMoney(object.j)}<br>` +
           `<b>Assessed (AV_NSD):</b> ${fmtMoney(object.v)} <span style="opacity:.7">(${Math.round(object.v / object.j * 100)}% of JV)</span><br>` +
@@ -463,6 +508,7 @@ function rebuildLayer() {
 // mode, only parcels present in both years with the same land-use category count,
 // so new construction on formerly vacant lots doesn't inflate the % changes.
 function renderSummary(rows) {
+  if (viewMode === 'lb') { LB.summary(); return; }
   const seen = new Set();
   let n = 0, j = 0, v = 0, j0 = 0, v0 = 0;
   for (const d of rows) {
@@ -602,6 +648,7 @@ function updateLegendVisibility() {
   document.getElementById('colorSelect').disabled = compare;
   document.getElementById('changeControl').hidden=!compare;
   document.getElementById('comparisonNote').hidden=!compare;
+  if (viewMode === 'lb') LB.legend();
 }
 
 updateLegendVisibility();
@@ -638,5 +685,7 @@ map.on('load', load);
 </script>
 
 <script src="history-ui.js"></script>
+<script src="lb-model.js"></script>
+<script src="lb-ui.js"></script>
 </body>
 </html>
